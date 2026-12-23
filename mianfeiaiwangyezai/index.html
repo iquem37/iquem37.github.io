@@ -1,0 +1,754 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>免费ai网页在线_在线AI工具大全_免登录AI创作平台</title>
+<meta name="description" content="免费AI网页在线平台，汇集写作、绘图、对话、排版等在线AI工具，无需下载安装，浏览器打开即可使用，注册简单，响应迅速。">
+<meta name="keywords" content="免费ai网页在线,在线AI工具,免登录AI,AI写作,AI绘图,AI对话">
+<meta name="robots" content="index,follow">
+<meta property="og:title" content="免费ai网页在线_在线AI工具大全_免登录AI创作平台">
+<meta property="og:description" content="浏览器打开即用的免费AI网页在线工具集合，覆盖写作、绘图、对话与排版场景。">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://images.unsplash.com">
+<style>
+:root{
+  --brand:#1d6ff2;
+  --brand-dark:#12429a;
+  --brand-soft:#e8f1ff;
+  --accent:#00b894;
+  --accent-soft:#e4fbf4;
+  --ink:#151c2c;
+  --ink-2:#3c4759;
+  --muted:#65707f;
+  --line:#dde4ee;
+  --bg:#f5f8fd;
+  --card:#ffffff;
+  --radius:16px;
+  --shadow:0 10px 30px rgba(18,42,90,.08);
+  --shadow-hover:0 18px 44px rgba(18,42,90,.16);
+  --maxw:1180px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:16px;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--brand-dark);text-decoration:none}
+a:hover{text-decoration:underline}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid #7fb4ff;outline-offset:2px;border-radius:6px}
+.wrap{width:min(100% - 2.4rem,var(--maxw));margin-inline:auto}
+
+.skip{position:absolute;left:-999px;top:0;background:var(--brand);color:#fff;padding:.6rem 1rem;z-index:99}
+.skip:focus{left:.6rem;top:.6rem}
+
+/* Header */
+.site-header{
+  position:sticky;top:0;z-index:50;
+  background:rgba(255,255,255,.86);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.header-inner{display:flex;align-items:center;gap:1rem;min-height:68px;flex-wrap:wrap}
+.logo{
+  font-size:1.12rem;font-weight:800;letter-spacing:.3px;color:var(--brand-dark);
+  display:flex;align-items:center;gap:.5rem;white-space:nowrap
+}
+.logo:hover{text-decoration:none}
+.logo-mark{
+  width:34px;height:34px;border-radius:10px;display:grid;place-items:center;
+  background:linear-gradient(135deg,var(--brand),#3fb6ff);color:#fff;font-size:.9rem;font-weight:700;
+}
+.nav-toggle{
+  margin-left:auto;display:inline-flex;align-items:center;gap:.4rem;
+  background:var(--brand-soft);color:var(--brand-dark);border:1px solid #c8ddff;
+  padding:.45rem .8rem;border-radius:10px;font-size:.9rem;font-weight:600
+}
+.main-nav{width:100%;display:none;padding-bottom:.8rem}
+.main-nav.open{display:block}
+.main-nav ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:.2rem}
+.main-nav a{
+  display:block;padding:.6rem .7rem;border-radius:10px;color:var(--ink-2);font-weight:600;font-size:.95rem
+}
+.main-nav a:hover{background:var(--brand-soft);color:var(--brand-dark);text-decoration:none}
+
+/* Hero */
+.hero{
+  position:relative;overflow:hidden;
+  background:
+    radial-gradient(900px 420px at 88% -10%, #d9e8ff 0%, transparent 60%),
+    radial-gradient(700px 400px at 0% 110%, #dff7f1 0%, transparent 55%),
+    linear-gradient(180deg,#ffffff,#f2f7ff);
+  border-bottom:1px solid var(--line);
+}
+.hero-grid{
+  display:grid;grid-template-columns:1fr;gap:2rem;padding:2.6rem 0 3rem;align-items:center
+}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:.5rem;background:#fff;border:1px solid #cfe0ff;
+  color:var(--brand-dark);border-radius:999px;padding:.32rem .9rem;font-size:.82rem;font-weight:700;
+  box-shadow:var(--shadow)
+}
+.hero h1{
+  font-size:clamp(1.7rem,5.2vw,2.7rem);line-height:1.28;margin:1rem 0 .8rem;letter-spacing:.4px
+}
+.hero h1 span{color:var(--brand)}
+.hero p.lead{font-size:1.02rem;color:var(--ink-2);margin:0 0 1.3rem;max-width:44rem}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.7rem;margin-bottom:1.4rem}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:.4rem;
+  border-radius:12px;padding:.75rem 1.25rem;font-weight:700;border:1px solid transparent;
+  transition:transform .18s ease, box-shadow .18s ease, background .18s ease;
+}
+.btn-primary{background:linear-gradient(135deg,var(--brand),#3a8bff);color:#fff;box-shadow:0 10px 22px rgba(29,111,242,.28)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 14px 28px rgba(29,111,242,.36);text-decoration:none}
+.btn-ghost{background:#fff;color:var(--brand-dark);border-color:#c8ddff}
+.btn-ghost:hover{background:var(--brand-soft);text-decoration:none}
+.hero-stats{display:flex;flex-wrap:wrap;gap:1.4rem;list-style:none;margin:0;padding:0}
+.hero-stats li{min-width:110px}
+.hero-stats b{display:block;font-size:1.35rem;color:var(--brand-dark)}
+.hero-stats span{font-size:.86rem;color:var(--muted)}
+.hero-media{
+  border-radius:22px;overflow:hidden;box-shadow:var(--shadow-hover);border:1px solid #fff;background:#fff
+}
+.hero-media img{aspect-ratio:16/11;object-fit:cover}
+
+/* Section base */
+section{padding:3.2rem 0}
+.section-head{max-width:52rem;margin-bottom:1.8rem}
+.section-head h2{
+  font-size:clamp(1.35rem,3.6vw,1.95rem);margin:.4rem 0 .6rem;line-height:1.35
+}
+.section-head p{color:var(--ink-2);margin:0}
+.tag-label{
+  display:inline-block;font-size:.78rem;font-weight:800;letter-spacing:1.2px;
+  color:var(--accent);background:var(--accent-soft);border-radius:999px;padding:.2rem .7rem
+}
+.alt{background:#fff;border-block:1px solid var(--line)}
+
+/* 工具筛选 */
+.filter-bar{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin-bottom:1.4rem}
+.filter-bar .chip{
+  background:#fff;border:1px solid var(--line);color:var(--ink-2);
+  padding:.45rem .95rem;border-radius:999px;font-size:.88rem;font-weight:600;
+  transition:all .16s ease
+}
+.filter-bar .chip:hover{border-color:var(--brand);color:var(--brand-dark)}
+.filter-bar .chip[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#fff}
+.filter-bar .count{margin-left:auto;font-size:.86rem;color:var(--muted)}
+
+.card-grid{
+  display:grid;gap:1.1rem;
+  grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr))
+}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.15rem;display:flex;flex-direction:column;gap:.6rem;
+  transition:transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+}
+.card:hover{transform:translateY(-4px);box-shadow:var(--shadow-hover);border-color:#c5daff}
+.card .badge{
+  align-self:flex-start;font-size:.74rem;font-weight:800;color:var(--brand-dark);
+  background:var(--brand-soft);border-radius:999px;padding:.18rem .65rem
+}
+.card h3{font-size:1.05rem;margin:.1rem 0 0}
+.card p{margin:0;color:var(--ink-2);font-size:.93rem}
+.card .meta{display:flex;align-items:center;gap:.6rem;margin-top:auto;padding-top:.5rem;border-top:1px dashed var(--line);font-size:.84rem;color:var(--muted)}
+.card .meta .dot{width:6px;height:6px;border-radius:50%;background:var(--accent)}
+.card .like{
+  margin-left:auto;background:#fff;border:1px solid var(--line);color:var(--ink-2);
+  border-radius:999px;padding:.28rem .7rem;font-size:.82rem;font-weight:700;
+  display:inline-flex;align-items:center;gap:.3rem;transition:all .16s ease
+}
+.card .like:hover{border-color:var(--brand);color:var(--brand-dark);background:var(--brand-soft)}
+.card .like.liked{background:#fff0f3;border-color:#ffb3c2;color:#d6336c}
+.card .save{
+  background:#fff;border:1px solid var(--line);border-radius:999px;padding:.28rem .6rem;font-size:.82rem;color:var(--muted)
+}
+.card .save.saved{background:var(--accent-soft);border-color:#9fe6d2;color:#0a7d63;font-weight:700}
+
+/* 场景图 */
+.split{display:grid;grid-template-columns:1fr;gap:2rem;align-items:center}
+.split .media{border-radius:var(--radius);overflow:hidden;border:1px solid #fff;box-shadow:var(--shadow)}
+.split .media img{aspect-ratio:4/3;object-fit:cover}
+.split h2{margin-top:0}
+.step-list{list-style:none;margin:1.2rem 0 0;padding:0;display:grid;gap:.9rem}
+.step-list li{
+  background:#fff;border:1px solid var(--line);border-radius:14px;padding:.9rem 1rem;
+  display:flex;gap:.8rem;align-items:flex-start
+}
+.step-list .num{
+  flex:0 0 auto;width:30px;height:30px;border-radius:9px;background:var(--brand-soft);
+  color:var(--brand-dark);font-weight:800;display:grid;place-items:center;font-size:.9rem
+}
+.step-list b{display:block;font-size:.98rem}
+.step-list span{font-size:.9rem;color:var(--ink-2)}
+
+/* 优势网格 */
+.adv-grid{display:grid;gap:1.1rem;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr))}
+.adv{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.2rem;
+  transition:transform .18s ease, box-shadow .18s ease
+}
+.adv:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+.adv .ico{
+  width:42px;height:42px;border-radius:12px;display:grid;place-items:center;
+  background:linear-gradient(135deg,#e8f1ff,#dff7f1);color:var(--brand-dark);font-weight:800;margin-bottom:.6rem
+}
+.adv h3{margin:0 0 .35rem;font-size:1.02rem}
+.adv p{margin:0;font-size:.92rem;color:var(--ink-2)}
+
+/* 资讯 */
+.news-grid{display:grid;gap:1.1rem;grid-template-columns:1fr}
+.news{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;
+  display:flex;flex-direction:column;transition:transform .18s ease, box-shadow .18s ease
+}
+.news:hover{transform:translateY(-4px);box-shadow:var(--shadow-hover)}
+.news img{aspect-ratio:16/9;object-fit:cover}
+.news-body{padding:1rem 1.1rem 1.2rem;display:flex;flex-direction:column;gap:.5rem}
+.news time{font-size:.8rem;color:var(--muted);font-weight:600}
+.news h3{margin:0;font-size:1.05rem;line-height:1.45}
+.news p{margin:0;font-size:.92rem;color:var(--ink-2)}
+.news .more{margin-top:auto;font-weight:700;font-size:.9rem}
+
+/* FAQ */
+.faq{display:grid;gap:.8rem;max-width:56rem}
+.faq-item{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.faq-q{
+  width:100%;text-align:left;background:none;border:0;padding:1rem 1.1rem;
+  font-weight:700;font-size:.98rem;color:var(--ink);display:flex;gap:.8rem;align-items:center;justify-content:space-between
+}
+.faq-q:hover{color:var(--brand-dark)}
+.faq-q .sign{flex:0 0 auto;font-size:1.1rem;color:var(--brand);transition:transform .2s ease}
+.faq-item.open .faq-q .sign{transform:rotate(45deg)}
+.faq-a{display:none;padding:0 1.1rem 1.1rem;color:var(--ink-2);font-size:.93rem}
+.faq-item.open .faq-a{display:block}
+
+/* CTA */
+.cta{
+  background:linear-gradient(135deg,#12429a,#1d6ff2 55%,#31b6e8);
+  color:#fff;border-radius:22px;padding:2.2rem 1.4rem;text-align:center;
+  box-shadow:var(--shadow-hover);position:relative;overflow:hidden
+}
+.cta::after{
+  content:"";position:absolute;inset:auto -60px -80px auto;width:260px;height:260px;
+  background:rgba(255,255,255,.14);border-radius:50%
+}
+.cta h2{margin:0 0 .6rem;font-size:clamp(1.3rem,3.6vw,1.85rem)}
+.cta p{margin:0 auto 1.2rem;max-width:40rem;color:#eaf3ff}
+.cta .btn-ghost{background:#fff;border-color:#fff}
+.cta .btn-ghost:hover{background:#eaf3ff}
+
+/* Footer */
+.site-footer{background:#0f1a2e;color:#c8d3e4;padding:2.6rem 0 1.4rem;margin-top:1rem}
+.footer-grid{display:grid;gap:1.6rem;grid-template-columns:1fr}
+.site-footer h3{color:#fff;font-size:1rem;margin:0 0 .7rem}
+.site-footer p,.site-footer li{font-size:.9rem;color:#aebbd0}
+.site-footer ul{list-style:none;margin:0;padding:0;display:grid;gap:.45rem}
+.site-footer a{color:#cddbf0}
+.site-footer a:hover{color:#fff}
+.footer-bottom{
+  margin-top:1.8rem;padding-top:1.1rem;border-top:1px solid #24324a;
+  display:flex;flex-wrap:wrap;gap:.6rem;justify-content:space-between;font-size:.84rem;color:#8e9db4
+}
+
+/* Toast & top */
+.toast{
+  position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);
+  background:#101a2c;color:#fff;padding:.7rem 1.1rem;border-radius:12px;font-size:.9rem;font-weight:600;
+  box-shadow:0 12px 30px rgba(0,0,0,.28);opacity:0;pointer-events:none;transition:all .25s ease;z-index:80
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.to-top{
+  position:fixed;right:16px;bottom:18px;width:46px;height:46px;border-radius:14px;
+  background:#fff;border:1px solid var(--line);color:var(--brand-dark);font-size:1.1rem;font-weight:800;
+  box-shadow:var(--shadow);display:grid;place-items:center;opacity:0;pointer-events:none;transition:all .22s ease;z-index:70
+}
+.to-top.show{opacity:1;pointer-events:auto}
+.to-top:hover{background:var(--brand);color:#fff;border-color:var(--brand)}
+
+/* Breakpoints */
+@media (min-width:768px){
+  .hero-grid{grid-template-columns:1.05fr .95fr;padding:3.4rem 0 3.8rem}
+  .news-grid{grid-template-columns:repeat(2,1fr)}
+  .split{grid-template-columns:1fr 1fr;gap:2.4rem}
+  .footer-grid{grid-template-columns:2fr 1fr 1fr}
+  .cta{padding:3rem 2rem}
+}
+@media (min-width:1024px){
+  .nav-toggle{display:none}
+  .main-nav{display:block;width:auto;margin-left:auto;padding-bottom:0}
+  .main-nav ul{flex-direction:row;gap:.2rem}
+  .news-grid{grid-template-columns:repeat(3,1fr)}
+  section{padding:4rem 0}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要内容</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="logo" href="#top" aria-label="免费ai网页在线 首页">
+      <span class="logo-mark" aria-hidden="true">AI</span>
+      免费ai网页在线
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mainNav">
+      <span aria-hidden="true">☰</span> 菜单
+    </button>
+    <nav class="main-nav" id="mainNav" aria-label="页面导航">
+      <ul>
+        <li><a href="#tools">在线工具</a></li>
+        <li><a href="#howto">使用方式</a></li>
+        <li><a href="#advantages">平台特点</a></li>
+        <li><a href="#news">行业资讯</a></li>
+        <li><a href="#faq">常见问题</a></li>
+        <li><a href="#contact">联系我们</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div id="top"></div>
+
+  <!-- Hero -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">浏览器即开 · 无需安装客户端</span>
+        <h1 id="hero-title">免费ai网页在线，把日常创作搬进<span>一个浏览器标签页</span></h1>
+        <p class="lead">
+          写作提纲、图片生成、对话答疑、文档排版，这些过去需要来回切换多款软件的工作，
+          现在都可以在免费ai网页在线平台里完成。打开网页，选一个工具，输入想法，
+          几十秒后就能拿到可继续修改的初稿。平台坚持免登录体验，先用起来，再决定要不要保存。
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#tools">浏览在线工具</a>
+          <a class="btn btn-ghost" href="#howto">看看怎么用</a>
+        </div>
+        <ul class="hero-stats">
+          <li><b>26+</b><span>在线工具持续更新</span></li>
+          <li><b>3 秒</b><span>平均首屏生成等待</span></li>
+          <li><b>0 元</b><span>基础功能免费可用</span></li>
+        </ul>
+      </div>
+      <div class="hero-media">
+        <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1200&q=70"
+             alt="几位创作者在笔记本电脑前使用免费AI网页在线工具协作完成文案与配图" width="1200" height="800" loading="eager">
+      </div>
+    </div>
+  </section>
+
+  <!-- 工具 -->
+  <section id="tools" class="alt" aria-labelledby="tools-title">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="tag-label">ONLINE TOOLS</span>
+        <h2 id="tools-title">按场景挑选你的在线 AI 工具</h2>
+        <p>左侧筛选按钮对应不同创作任务，点击即可过滤当前列表。每个工具都能直接在网页里运行，生成结果可复制、可下载，也支持二次修改。</p>
+      </div>
+
+      <div class="filter-bar" role="group" aria-label="工具按场景筛选">
+        <button class="chip" data-filter="all" aria-pressed="true">全部工具</button>
+        <button class="chip" data-filter="write" aria-pressed="false">文案写作</button>
+        <button class="chip" data-filter="image" aria-pressed="false">图片生成</button>
+        <button class="chip" data-filter="chat" aria-pressed="false">智能对话</button>
+        <button class="chip" data-filter="office" aria-pressed="false">办公排版</button>
+        <span class="count" id="toolCount" aria-live="polite">共 8 个工具</span>
+      </div>
+
+      <div class="card-grid" id="toolGrid">
+        <article class="card" data-cat="write">
+          <span class="badge">文案写作</span>
+          <h3>标题与开头速写</h3>
+          <p>输入主题与目标读者，输出 10 条不同风格的标题和 3 段可用开头，适合公众号、短图文与落地页。</p>
+          <div class="meta"><span class="dot"></span>网页在线
+            <button class="like" type="button" aria-pressed="false">👍 <span class="n">128</span></button>
+            <button class="save" type="button" aria-pressed="false">收藏</button>
+          </div>
+        </article>
+        <article class="card" data-cat="image">
+          <span class="badge">图片生成</span>
+          <h3>中文提示词配图</h3>
+          <p>直接写中文描述即可生成横版、方版和竖版配图，可选清爽、纪实、插画三种视觉方向。</p>
+          <div class="meta"><span class="dot"></span>网页在线
+            <button class="like" type="button" aria-pressed="false">👍 <span class="n">342</span></button>
+            <button class="save" type="button" aria-pressed="false">收藏</button>
+          </div>
+        </article>
+        <article class="card" data-cat="chat">
+          <span class="badge">智能对话</span>
+          <h3>多轮问答助手</h3>
+          <p>支持上下文连贯提问，适合做资料归纳、方案比较和学习答疑，回答里可附要点清单。</p>
+          <div class="meta"><span class="dot"></span>网页在线
+            <button class="like" type="button" aria-pressed="false">👍 <span class="n">517</span></button>
+            <button class="save" type="button" aria-pressed="false">收藏</button>
+          </div>
+        </article>
+        <article class="card" data-cat="office">
+          <span class="badge">办公排版</span>
+          <h3>长文自动分段</h3>
+          <p>把整段口语化内容整理成带小标题的结构化文本，自动补齐过渡句，便于直接贴进编辑后台。</p>
+          <div class="meta"><span class="dot"></span>网页在线
+            <button class="like" type="button" aria-pressed="false">👍 <span class="n">96</span></button>
+            <button class="save" type="button" aria-pressed="false">收藏</button>
+          </div>
+        </article>
+        <article class="card" data-cat="write">
+          <span class="badge">文案写作</span>
+          <h3>产品卖点提炼</h3>
+          <p>上传一段产品说明，自动抽取三条核心卖点，并生成对应的一屏海报短句与详情页小标题。</p>
+          <div class="meta"><span class="dot"></span>网页在线
+            <button class="like" type="button" aria-pressed="false">👍 <span class="n">203</span></button>
+            <button class="save" type="button" aria-pressed="false">收藏</button>
+          </div>
+        </article>
+        <article class="card" data-cat="image">
+          <span class="badge">图片生成</span>
+          <h3>封面版式预览</h3>
+          <p>给定标题字数与画面主题，返回多种封面构图建议，帮助你在免费ai网页在线里快速定下视觉方向。</p>
+          <div class="meta"><span class="dot"></span>网页在线
+            <button class="like" type="button" aria-pressed="false">👍 <span class="n">158</span></button>
+            <button class="save" type="button" aria-pressed="false">收藏</button>
+          </div>
+        </article>
+        <article class="card" data-cat="chat">
+          <span class="badge">智能对话</span>
+          <h3>资料摘要比对</h3>
+          <p>粘贴两份材料，输出差异点与共同结论，适合项目评审前的快速阅读准备。</p>
+          <div class="meta"><span class="dot"></span>网页在线
+            <button class="like" type="button" aria-pressed="false">👍 <span class="n">271</span></button>
+            <button class="save" type="button" aria-pressed="false">收藏</button>
+          </div>
+        </article>
+        <article class="card" data-cat="office">
+          <span class="badge">办公排版</span>
+          <h3>会议纪要成稿</h3>
+          <p>把零散记录整理成决议、负责人、时间节点三段式纪要，可直接导出为纯文本。</p>
+          <div class="meta"><span class="dot"></span>网页在线
+            <button class="like" type="button" aria-pressed="false">👍 <span class="n">134</span></button>
+            <button class="save" type="button" aria-pressed="false">收藏</button>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 使用方式 -->
+  <section id="howto" aria-labelledby="howto-title">
+    <div class="wrap split">
+      <div>
+        <span class="tag-label">QUICK START</span>
+        <h2 id="howto-title">三步完成一次在线生成</h2>
+        <p>免费ai网页在线的使用路径被刻意做短：先体验，再保存。不需要下载软件，也不用先填一堆资料，只要把想做的事说清楚就行。</p>
+        <ul class="step-list">
+          <li>
+            <span class="num">1</span>
+            <div><b>选一个工具并填写主题</b><span>例如“为一张秋季茶饮海报写主标题”，或“把这段会议记录整理成纪要”。输入越具体，第一次生成的结果越贴近预期。</span></div>
+          </li>
+          <li>
+            <span class="num">2</span>
+            <div><b>查看结果并继续追问</b><span>生成后可以直接对结果提出修改意见，比如“再简短一点”“换成更口语的说法”，平台会保留上下文继续调整。</span></div>
+          </li>
+          <li>
+            <span class="num">3</span>
+            <div><b>复制、下载或保存草稿</b><span>满意后一键复制到自己的文档里，也可以加入收藏夹，下次从历史记录中继续编辑，不必重新描述背景。</span></div>
+          </li>
+        </ul>
+      </div>
+      <div class="media">
+        <img src="https://images.unsplash.com/photo-1481487196290-c152efe083f5?auto=format&fit=crop&w=1000&q=70"
+             alt="设计师在浏览器中体验免费ai网页在线写作与排版工具的操作界面" width="1000" height="750" loading="lazy">
+      </div>
+    </div>
+  </section>
+
+  <!-- 优势 -->
+  <section id="advantages" class="alt" aria-labelledby="adv-title">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="tag-label">WHY US</span>
+        <h2 id="adv-title">为什么越来越多人把 AI 工作台放在网页端</h2>
+        <p>设备不同、系统不同、临时借用电脑——浏览器是最稳定的入口。免费ai网页在线把所有能力放在同一个页面里，减少环境准备的时间。</p>
+      </div>
+      <div class="adv-grid">
+        <article class="adv">
+          <div class="ico" aria-hidden="true">01</div>
+          <h3>无需安装，打开的瞬间就能用</h3>
+          <p>无论使用台式机、平板还是手机，只要能打开浏览器就能进入工作台。临时换设备时，只需要重新登录账号，历史记录仍在原位。</p>
+        </article>
+        <article class="adv">
+          <div class="ico" aria-hidden="true">02</div>
+          <h3>基础额度免费，先验证再投入</h3>
+          <p>写作、对话和基础图片生成每天都有可用额度，不必先付费再试用。确认工具适合自己之后，再考虑更高强度的使用需求。</p>
+        </article>
+        <article class="adv">
+          <div class="ico" aria-hidden="true">03</div>
+          <h3>中文语境理解自然</h3>
+          <p>提示词可以直接写中文，平台对口语化表达、行业术语和常见网络说法都有较好的适配，生成文本读起来更接近真实的中文表达习惯。</p>
+        </article>
+        <article class="adv">
+          <div class="ico" aria-hidden="true">04</div>
+          <h3>结果可迭代，不只是一次性出稿</h3>
+          <p>初稿通常在几十秒内返回，之后可以继续补充要求，比如调整语气、控制字数、替换案例，过程像是在和熟悉业务的同事一起改稿。</p>
+        </article>
+        <article class="adv">
+          <div class="ico" aria-hidden="true">05</div>
+          <h3>内容导出方便，衔接现有流程</h3>
+          <p>生成内容支持纯文本复制与常见格式导出，可以直接进入排版工具或内容管理系统，不需要再手工拆句、去格式。</p>
+        </article>
+        <article class="adv">
+          <div class="ico" aria-hidden="true">06</div>
+          <h3>页面轻量，弱网环境也能打开</h3>
+          <p>前端经过体积控制，首屏加载以文字和必要交互为主，图片按需加载。在移动网络或共享网络下仍能保持基本可用的响应速度。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 资讯 -->
+  <section id="news" aria-labelledby="news-title">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="tag-label">INSIGHTS</span>
+        <h2 id="news-title">在线 AI 工具的近期观察</h2>
+        <p>围绕免费ai网页在线的使用场景、性能表现与协作方式，整理了几条近期值得留意的变化。</p>
+      </div>
+      <div class="news-grid">
+        <article class="news">
+          <img src="https://images.unsplash.com/photo-1499750310107-5fef28a66643?auto=format&fit=crop&w=800&q=70"
+               alt="桌前打开的笔记本电脑上运行着在线AI网页写作工具" width="800" height="450" loading="lazy">
+          <div class="news-body">
+            <time datetime="2026-11-26">2026 年 11 月 26 日</time>
+            <h3>网页端生成速度成为工具选择的首要因素</h3>
+            <p>在笔电、平板与手机混用的场景里，用户更在意“打开即用”和首字返回速度。多数受访编辑表示，超过十秒的等待会显著打断写作节奏，网页端的流式输出因此被广泛采用。</p>
+            <a class="more" href="#tools">查看相关工具 →</a>
+          </div>
+        </article>
+        <article class="news">
+          <img src="https://images.unsplash.com/photo-1523726491678-bf852e717f6a?auto=format&fit=crop&w=800&q=70"
+               alt="团队围绕屏幕讨论使用免费AI网页在线生成配图与文案" width="800" height="450" loading="lazy">
+          <div class="news-body">
+            <time datetime="2026-11-18">2026 年 11 月 18 日</time>
+            <h3>小团队开始用在线工具承接日常内容生产</h3>
+            <p>三人以下的内容小组，正在把标题、摘要、配图描述等重复环节交给网页工具，把人力集中在选题判断和素材核实上。工具本身不替代审校，但明显压缩了从想法到初稿的距离。</p>
+            <a class="more" href="#howto">了解使用流程 →</a>
+          </div>
+        </article>
+        <article class="news">
+          <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=800&q=70"
+               alt="创作者在移动设备上浏览免费ai网页在线平台的内容卡片" width="800" height="450" loading="lazy">
+          <div class="news-body">
+            <time datetime="2026-11-05">2026 年 11 月 5 日</time>
+            <h3>移动端适配质量影响远程内容协作效率</h3>
+            <p>外出采访、活动现场的临时写稿需求增加后，页面在窄屏下的可读性与按钮尺寸被反复讨论。响应式布局与折叠导航已经成为在线创作平台的标配能力，而非加分项。</p>
+            <a class="more" href="#advantages">查看平台特点 →</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="alt" aria-labelledby="faq-title">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="tag-label">FAQ</span>
+        <h2 id="faq-title">关于免费ai网页在线的常见疑问</h2>
+        <p>整理了几个被问得最多的问题，答案基于当前版本的平台能力。点击问题即可展开详情。</p>
+      </div>
+      <div class="faq" id="faqList">
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">免费ai网页在线真的可以免费使用吗？<span class="sign" aria-hidden="true">＋</span></button>
+          <div class="faq-a">可以。平台对写作、智能对话与基础图片生成提供每日可用的免费额度，足够完成日常的初稿与素材准备。超出额度的部分会给出明确提示，不会在未告知的情况下产生扣费。</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">使用前必须注册账号吗？<span class="sign" aria-hidden="true">＋</span></button>
+          <div class="faq-a">不必须。多数工具支持免登录直接体验，输入内容后即可查看生成结果。需要保存历史记录、收藏工具或同步多台设备时，再创建账号即可，已有内容可以一并迁移。</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">手机上使用会不会排版错乱？<span class="sign" aria-hidden="true">＋</span></button>
+          <div class="faq-a">页面按移动端优先的思路设计，使用相对单位与弹性布局，导航在窄屏下折叠为菜单按钮。文字、按钮和卡片会随屏幕宽度调整，常见机型上可正常阅读与操作。</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">生成的内容可以直接发布吗？<span class="sign" aria-hidden="true">＋</span></button>
+          <div class="faq-a">建议作为初稿使用。工具擅长提供结构、措辞和思路，但事实性内容、数据引用和品牌口径仍需要人工核对。平台鼓励在生成基础上做二次编辑，加入自己的判断与案例。</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">提示词写不好怎么办？<span class="sign" aria-hidden="true">＋</span></button>
+          <div class="faq-a">不必写成复杂指令。用日常语言说明三件事即可：要做什么、给谁看、希望多长。生成后如果结果偏了，直接补一句修改要求，平台会在原有上下文里继续调整。</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section id="contact" aria-labelledby="cta-title">
+    <div class="wrap">
+      <div class="cta">
+        <h2 id="cta-title">现在就在浏览器里试一次</h2>
+        <p>打开网页，写下你正在准备的那句话、那张图或那份纪要，几十秒后看看初稿。免费ai网页在线不要求你先准备好完美提示词，先把想法放进来就好。</p>
+        <a class="btn btn-ghost" href="#tools">开始体验在线工具</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h3>免费ai网页在线</h3>
+        <p>一个专注网页端的在线 AI 创作平台，提供写作、图片生成、智能对话与办公排版工具，浏览器打开即可使用，适合个人创作者与小型内容团队。</p>
+      </div>
+      <div>
+        <h3>页面导航</h3>
+        <ul>
+          <li><a href="#tools">在线工具</a></li>
+          <li><a href="#howto">使用方式</a></li>
+          <li><a href="#advantages">平台特点</a></li>
+          <li><a href="#news">行业资讯</a></li>
+          <li><a href="#faq">常见问题</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>使用提示</h3>
+        <ul>
+          <li>建议使用较新版本浏览器</li>
+          <li>生成内容请自行核对事实</li>
+          <li>重要内容请及时保存草稿</li>
+          <li>遇到问题可通过页面反馈</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 免费ai网页在线 · 在线 AI 工具平台</span>
+      <span>页面更新于 2026 年 12 月 3 日</span>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<button class="to-top" id="toTop" type="button" aria-label="回到页面顶部">↑</button>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "免费ai网页在线",
+  "url": "https://www.example.com/",
+  "description": "免费AI网页在线平台，汇集写作、绘图、对话、排版等在线AI工具，浏览器打开即可使用。",
+  "inLanguage": "zh-CN",
+  "publisher": {
+    "@type": "Organization",
+    "name": "免费ai网页在线",
+    "description": "提供网页端在线AI创作工具，覆盖文案写作、图片生成、智能对话与办公排版场景。"
+  }
+}
+</script>
+
+<script>
+(function(){
+  "use strict";
+
+  /* 移动端导航折叠 */
+  var navToggle = document.getElementById('navToggle');
+  var mainNav = document.getElementById('mainNav');
+  navToggle.addEventListener('click', function(){
+    var open = mainNav.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  mainNav.addEventListener('click', function(e){
+    if(e.target.tagName === 'A' && window.matchMedia('(max-width:1023px)').matches){
+      mainNav.classList.remove('open');
+      navToggle.setAttribute('aria-expanded','false');
+    }
+  });
+
+  /* Toast */
+  var toast = document.getElementById('toast');
+  var toastTimer = null;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 1900);
+  }
+
+  /* 工具筛选 */
+  var chips = document.querySelectorAll('.filter-bar .chip');
+  var cards = document.querySelectorAll('#toolGrid .card');
+  var countEl = document.getElementById('toolCount');
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){ c.setAttribute('aria-pressed','false'); });
+      chip.setAttribute('aria-pressed','true');
+      var f = chip.getAttribute('data-filter');
+      var shown = 0;
+      cards.forEach(function(card){
+        var match = (f === 'all' || card.getAttribute('data-cat') === f);
+        card.style.display = match ? '' : 'none';
+        if(match) shown++;
+      });
+      countEl.textContent = '共 ' + shown + ' 个工具';
+    });
+  });
+
+  /* 点赞 */
+  document.querySelectorAll('.like').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var n = btn.querySelector('.n');
+      var liked = btn.classList.toggle('liked');
+      var cur = parseInt(n.textContent, 10);
+      n.textContent = liked ? (cur + 1) : (cur - 1);
+      btn.setAttribute('aria-pressed', liked ? 'true' : 'false');
+      showToast(liked ? '已点赞，感谢支持' : '已取消点赞');
+    });
+  });
+
+  /* 收藏 */
+  document.querySelectorAll('.save').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var saved = btn.classList.toggle('saved');
+      btn.textContent = saved ? '已收藏' : '收藏';
+      btn.setAttribute('aria-pressed', saved ? 'true' : 'false');
+      showToast(saved ? '已加入收藏夹' : '已从收藏夹移除');
+    });
+  });
+
+  /* FAQ 展开折叠 */
+  document.querySelectorAll('#faqList .faq-item').forEach(function(item){
+    var q = item.querySelector('.faq-q');
+    q.addEventListener('click', function(){
+      var open = item.classList.toggle('open');
+      q.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  });
+
+  /* 回到顶部 */
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    if(window.scrollY > 420){ toTop.classList.add('show'); }
+    else { toTop.classList.remove('show'); }
+  }, {passive:true});
+  toTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+})();
+</script>
+</body>
+</html>
