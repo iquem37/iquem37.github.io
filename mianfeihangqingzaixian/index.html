@@ -1,0 +1,942 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>免费行情在线看_实时行情走势分析_在线看盘工具</title>
+<meta name="description" content="免费行情在线看，实时追踪股票、外汇、期货、黄金等品种走势，提供行情快照、趋势解读与看盘技巧，电脑手机皆可流畅查看。">
+<meta name="keywords" content="免费行情在线看,实时行情走势,在线看盘,行情查询,走势分析">
+<meta name="author" content="免费行情在线看">
+<meta property="og:title" content="免费行情在线看_实时行情走势分析_在线看盘工具">
+<meta property="og:description" content="免费行情在线看，多品种实时走势、盘中快照与看盘方法，帮你养成稳定的观盘节奏。">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://www.mianfeihangqing.example/">
+<style>
+:root{
+  --brand:#1f4fd8;
+  --brand-dark:#173aa6;
+  --brand-light:#e8eefc;
+  --accent:#e2831a;
+  --accent-light:#fdf1e2;
+  --ink:#16202e;
+  --ink-soft:#4a5668;
+  --line:#dfe5ef;
+  --bg:#f6f8fc;
+  --card:#ffffff;
+  --radius:14px;
+  --shadow:0 8px 26px rgba(23,58,166,.08);
+  --shadow-hover:0 14px 36px rgba(23,58,166,.16);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"PingFang SC","Microsoft YaHei","Hiragino Sans GB","Source Han Sans SC",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:1rem;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--brand);text-decoration:none}
+a:hover,a:focus-visible{color:var(--brand-dark);text-decoration:underline}
+:focus-visible{outline:3px solid rgba(31,79,216,.45);outline-offset:2px;border-radius:6px}
+::selection{background:var(--brand);color:#fff}
+.wrap{width:min(1180px,92vw);margin:0 auto}
+.skip{position:absolute;left:-9999px;top:0;background:var(--brand);color:#fff;padding:.6rem 1rem;z-index:99}
+.skip:focus{left:1rem;top:1rem}
+
+/* 顶部信息条 */
+.topbar{background:linear-gradient(90deg,var(--brand-dark),var(--brand));color:#eef3ff;font-size:.82rem}
+.topbar .wrap{display:flex;flex-wrap:wrap;gap:.4rem 1.4rem;justify-content:space-between;padding:.45rem 0}
+.topbar span{display:inline-flex;align-items:center;gap:.35rem}
+.dot{width:8px;height:8px;border-radius:50%;background:#5ce08a;box-shadow:0 0 0 3px rgba(92,224,138,.25)}
+
+/* 头部 */
+header.site{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav-row{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.7rem 0;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:.55rem;font-weight:800;font-size:1.14rem;letter-spacing:.01em;color:var(--ink)}
+.logo:hover{text-decoration:none;color:var(--brand)}
+.logo-mark{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--brand),#4f7ef0);display:grid;place-items:center;color:#fff;font-size:1rem;font-weight:800;box-shadow:0 4px 12px rgba(31,79,216,.35)}
+nav.main ul{list-style:none;display:flex;gap:.2rem 1.1rem;margin:0;padding:0;flex-wrap:wrap}
+nav.main a{color:var(--ink-soft);font-size:.94rem;padding:.35rem .15rem;border-bottom:2px solid transparent;transition:.2s}
+nav.main a:hover,nav.main a.active{color:var(--brand);border-bottom-color:var(--brand);text-decoration:none}
+.nav-tools{display:flex;align-items:center;gap:.5rem}
+.search-box{display:flex;align-items:center;border:1px solid var(--line);border-radius:999px;padding:.28rem .3rem .28rem .85rem;background:#fff;transition:.2s}
+.search-box:focus-within{border-color:var(--brand);box-shadow:0 0 0 3px rgba(31,79,216,.12)}
+.search-box input{border:0;outline:0;font-size:.9rem;width:10.5rem;background:transparent;color:var(--ink)}
+.search-box button{border:0;background:var(--brand);color:#fff;border-radius:999px;padding:.35rem .85rem;font-size:.85rem;cursor:pointer;transition:.2s}
+.search-box button:hover{background:var(--brand-dark)}
+.nav-toggle{display:none;border:1px solid var(--line);background:#fff;border-radius:10px;padding:.45rem .7rem;font-size:1rem;cursor:pointer;color:var(--ink)}
+.nav-toggle:hover{border-color:var(--brand);color:var(--brand)}
+
+/* 搜索反馈 */
+.search-feedback{display:none;padding:.55rem 1rem;font-size:.9rem;border-radius:10px;margin-bottom:1rem}
+.search-feedback.show{display:block}
+.search-feedback.ok{background:var(--brand-light);color:var(--brand-dark);border:1px solid #c7d5fb}
+.search-feedback.empty{background:var(--accent-light);color:#8a4d05;border:1px solid #f5d5ac}
+
+/* 英雄区 */
+.hero{background:linear-gradient(160deg,#eef3ff 0%,#f8fbff 55%,var(--accent-light) 100%);padding:3.2rem 0 2.6rem;border-bottom:1px solid var(--line)}
+.hero-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:2.4rem;align-items:center}
+.eyebrow{display:inline-block;background:#fff;border:1px solid #ccd9fb;color:var(--brand-dark);font-size:.82rem;padding:.28rem .85rem;border-radius:999px;margin-bottom:1rem;font-weight:600}
+h1{font-size:clamp(1.75rem,3.4vw,2.6rem);line-height:1.32;margin:0 0 1rem;letter-spacing:-.01em}
+h1 em{font-style:normal;color:var(--brand)}
+.hero p.lead{color:var(--ink-soft);font-size:1.02rem;margin:0 0 1.6rem;max-width:34em}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.75rem;margin-bottom:1.4rem}
+.btn{display:inline-flex;align-items:center;gap:.4rem;border-radius:999px;padding:.68rem 1.4rem;font-size:.94rem;font-weight:600;cursor:pointer;border:1px solid transparent;transition:.22s;text-decoration:none}
+.btn-primary{background:var(--brand);color:#fff;box-shadow:0 8px 20px rgba(31,79,216,.28)}
+.btn-primary:hover{background:var(--brand-dark);color:#fff;text-decoration:none;transform:translateY(-2px)}
+.btn-ghost{background:#fff;color:var(--brand-dark);border-color:#c9d7fb}
+.btn-ghost:hover{background:var(--brand-light);text-decoration:none;transform:translateY(-2px)}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.9rem}
+.stat{background:rgba(255,255,255,.85);border:1px solid var(--line);border-radius:12px;padding:.75rem .85rem}
+.stat b{display:block;font-size:1.16rem;color:var(--brand-dark)}
+.stat span{font-size:.8rem;color:var(--ink-soft)}
+.hero-card{background:#fff;border-radius:18px;box-shadow:var(--shadow);padding:1.1rem;border:1px solid var(--line)}
+.quote-list{list-style:none;margin:0;padding:0}
+.quote-head{display:flex;justify-content:space-between;align-items:center;font-size:.82rem;color:var(--ink-soft);padding:.2rem .3rem .6rem}
+.quote-head strong{color:var(--ink);font-size:.9rem}
+.quote-row{display:grid;grid-template-columns:1fr auto auto;gap:.6rem;align-items:center;padding:.55rem .55rem;border-radius:10px;transition:.2s}
+.quote-row:hover{background:var(--bg)}
+.quote-row .name{font-size:.92rem}
+.quote-row .name small{display:block;color:var(--ink-soft);font-size:.75rem}
+.quote-row .price{font-weight:700;font-variant-numeric:tabular-nums;font-size:.95rem}
+.quote-row .chg{font-size:.82rem;font-variant-numeric:tabular-nums;padding:.1rem .45rem;border-radius:6px;font-weight:600}
+.chg.up{background:#e7f8ee;color:#17703c}
+.chg.down{background:#fdeceb;color:#a8261c}
+.hero-note{font-size:.76rem;color:#7c8798;margin:.7rem .3rem 0}
+
+/* 通用 section */
+section{padding:3rem 0}
+section.alt{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.sec-head{max-width:44rem;margin-bottom:1.9rem}
+.sec-head .kicker{color:var(--accent);font-weight:700;font-size:.84rem;letter-spacing:.14em;text-transform:uppercase}
+h2{font-size:clamp(1.4rem,2.3vw,1.95rem);margin:.35rem 0 .7rem;line-height:1.35}
+h3{font-size:1.1rem;margin:0 0 .55rem}
+.sec-head p{color:var(--ink-soft);margin:0}
+
+/* 卡片网格 */
+.grid{display:grid;gap:1.2rem}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:1.25rem;transition:.25s;display:flex;flex-direction:column}
+.card:hover{transform:translateY(-4px);box-shadow:var(--shadow-hover);border-color:#c7d5fb}
+.card .icon{width:42px;height:42px;border-radius:12px;background:var(--brand-light);color:var(--brand-dark);display:grid;place-items:center;font-weight:800;font-size:.95rem;margin-bottom:.8rem}
+.card p{color:var(--ink-soft);font-size:.93rem;margin:0 0 .8rem}
+.card .meta{font-size:.78rem;color:#7c8798;margin-top:auto}
+
+/* 筛选 */
+.filter-bar{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.5rem}
+.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:.4rem 1rem;font-size:.88rem;color:var(--ink-soft);cursor:pointer;transition:.2s}
+.chip:hover{border-color:var(--brand);color:var(--brand)}
+.chip.active{background:var(--brand);border-color:var(--brand);color:#fff;box-shadow:0 6px 16px rgba(31,79,216,.24)}
+.no-result{display:none;text-align:center;color:var(--ink-soft);padding:1.6rem;border:1px dashed #c6d0e2;border-radius:12px;background:#fbfcff}
+.no-result.show{display:block}
+
+/* 工具卡输入 */
+.tool{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.4rem;box-shadow:var(--shadow)}
+.tool label{display:block;font-size:.88rem;color:var(--ink-soft);margin-bottom:.4rem;font-weight:600}
+.tool input{width:100%;border:1px solid var(--line);border-radius:10px;padding:.65rem .85rem;font-size:.95rem;outline:0;transition:.2s}
+.tool input:focus{border-color:var(--brand);box-shadow:0 0 0 3px rgba(31,79,216,.12)}
+.tool .row{display:flex;gap:.7rem;flex-wrap:wrap;margin-top:.9rem}
+.tool .result{margin-top:1rem;background:var(--brand-light);border-radius:10px;padding:.85rem 1rem;font-size:.9rem;color:var(--brand-dark);display:none}
+.tool .result.show{display:block;animation:fade .3s ease}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+
+/* 时间线/步骤 */
+.steps{list-style:none;margin:0;padding:0;counter-reset:st}
+.steps li{position:relative;padding:0 0 1.5rem 3rem;counter-increment:st}
+.steps li::before{content:counter(st);position:absolute;left:0;top:0;width:2.1rem;height:2.1rem;border-radius:50%;background:var(--brand);color:#fff;display:grid;place-items:center;font-weight:700;font-size:.9rem;box-shadow:0 6px 14px rgba(31,79,216,.28)}
+.steps li::after{content:"";position:absolute;left:1.03rem;top:2.3rem;bottom:.1rem;width:2px;background:linear-gradient(var(--brand-light),transparent)}
+.steps li:last-child::after{display:none}
+.steps h3{margin-bottom:.25rem}
+.steps p{margin:0;color:var(--ink-soft);font-size:.94rem}
+
+/* 行情表 */
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--radius);background:#fff}
+table{width:100%;border-collapse:collapse;font-size:.9rem;min-width:600px}
+th,td{padding:.72rem .9rem;text-align:left;border-bottom:1px solid var(--line)}
+th{background:#f2f5fc;color:var(--ink-soft);font-weight:700;font-size:.82rem;white-space:nowrap}
+tbody tr{transition:.18s}
+tbody tr:hover{background:#f7f9ff}
+td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+
+/* FAQ */
+.faq-item{border:1px solid var(--line);border-radius:12px;background:#fff;margin-bottom:.7rem;overflow:hidden}
+.faq-q{width:100%;text-align:left;border:0;background:transparent;padding:.95rem 1.1rem;font-size:.97rem;font-weight:600;color:var(--ink);cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:1rem;transition:.2s}
+.faq-q:hover{color:var(--brand)}
+.faq-q .plus{flex:0 0 auto;width:22px;height:22px;border-radius:50%;background:var(--brand-light);color:var(--brand-dark);display:grid;place-items:center;font-size:.8rem;transition:.25s}
+.faq-item.open .faq-q .plus{transform:rotate(45deg);background:var(--brand);color:#fff}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .3s ease;padding:0 1.1rem}
+.faq-item.open .faq-a{max-height:340px;padding-bottom:1rem}
+.faq-a p{margin:0;color:var(--ink-soft);font-size:.92rem}
+
+/* 互动区 */
+.interact{display:flex;align-items:center;gap:.6rem;margin-top:auto;flex-wrap:wrap}
+.mini-btn{border:1px solid var(--line);background:#fff;border-radius:999px;padding:.32rem .8rem;font-size:.82rem;color:var(--ink-soft);cursor:pointer;display:inline-flex;align-items:center;gap:.3rem;transition:.2s}
+.mini-btn:hover{border-color:var(--brand);color:var(--brand)}
+.mini-btn.liked{background:#fdeceb;border-color:#f3b9b4;color:#a8261c}
+.mini-btn.saved{background:var(--accent-light);border-color:#f0cfa0;color:#8a4d05}
+.mini-btn.copied{background:#e7f8ee;border-color:#a9e2c0;color:#17703c}
+
+/* Toast */
+.toast{position:fixed;left:50%;bottom:2rem;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:rgba(22,32,46,.94);color:#fff;padding:.7rem 1.25rem;border-radius:999px;font-size:.88rem;z-index:200;transition:.28s;box-shadow:0 12px 30px rgba(0,0,0,.22)}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* 回到顶部 */
+.to-top{position:fixed;right:1.2rem;bottom:1.4rem;width:46px;height:46px;border-radius:50%;border:0;background:var(--brand);color:#fff;font-size:1.05rem;cursor:pointer;box-shadow:0 10px 24px rgba(31,79,216,.35);opacity:0;pointer-events:none;transition:.25s;z-index:120}
+.to-top.show{opacity:1;pointer-events:auto}
+.to-top:hover{background:var(--brand-dark);transform:translateY(-3px)}
+
+/* 页脚 */
+footer.site{background:#101a2b;color:#c3cde0;padding:2.6rem 0 1.4rem;margin-top:0}
+footer.site a{color:#9fc0ff}
+footer.site a:hover{color:#fff}
+.foot-grid{display:grid;grid-template-columns:1.4fr repeat(3,1fr);gap:2rem}
+.foot-grid h3{color:#fff;font-size:.95rem;margin-bottom:.7rem}
+.foot-grid ul{list-style:none;margin:0;padding:0;font-size:.88rem;line-height:2}
+.foot-grid p{font-size:.88rem;color:#96a3b8;margin:.5rem 0 0}
+.foot-bottom{border-top:1px solid rgba(255,255,255,.12);margin-top:1.8rem;padding-top:1rem;font-size:.8rem;color:#8694ab;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+
+/* 响应式 */
+@media (max-width:1024px){
+  .hero-grid{grid-template-columns:1fr;gap:1.8rem}
+  .g3{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .foot-grid{grid-template-columns:repeat(2,1fr)}
+  .search-box input{width:8rem}
+}
+@media (max-width:768px){
+  body{font-size:.97rem}
+  .nav-toggle{display:inline-block}
+  nav.main{width:100%;order:3;display:none}
+  nav.main.open{display:block}
+  nav.main ul{flex-direction:column;gap:0;border-top:1px solid var(--line);padding:.5rem 0}
+  nav.main a{display:block;padding:.7rem .2rem;border-bottom:1px solid #f0f3f9}
+  .nav-row{padding:.6rem 0}
+  .search-box{flex:1}
+  .search-box input{width:100%}
+  .g3,.g2{grid-template-columns:1fr}
+  .stats{grid-template-columns:1fr 1fr}
+  .foot-grid{grid-template-columns:1fr}
+  section{padding:2.2rem 0}
+  .hero{padding:2.2rem 0 1.8rem}
+  .steps li{padding-left:2.6rem}
+}
+@media (max-width:420px){
+  .stats{grid-template-columns:1fr}
+  .hero-actions .btn{width:100%;justify-content:center}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要内容</a>
+
+<div class="topbar">
+  <div class="wrap">
+    <span><i class="dot" aria-hidden="true"></i>行情服务运行中 · 2026 年 12 月 3 日</span>
+    <span>多市场行情 · 免安装 · 在线看盘</span>
+  </div>
+</div>
+
+<header class="site">
+  <div class="wrap">
+    <div class="nav-row">
+      <a class="logo" href="#top" aria-label="免费行情在线看 首页">
+        <span class="logo-mark" aria-hidden="true">行</span>
+        免费行情在线看
+      </a>
+
+      <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mainNav">☰ 菜单</button>
+
+      <nav class="main" id="mainNav" aria-label="主导航">
+        <ul>
+          <li><a href="#overview">行情概览</a></li>
+          <li><a href="#charts">看盘方法</a></li>
+          <li><a href="#markets">热门品种</a></li>
+          <li><a href="#tool">行情计算</a></li>
+          <li><a href="#faq">常见问题</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-tools">
+        <div class="search-box">
+          <input type="search" id="siteSearch" placeholder="搜索品种或技巧" aria-label="站内搜索">
+          <button type="button" id="searchBtn">搜索</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <a id="top"></a>
+
+  <!-- 英雄区 -->
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">实时行情在线看 · 多品种同步</span>
+        <h1 id="heroTitle">免费行情在线看，让每一次<em>看盘</em>都更有把握</h1>
+        <p class="lead">打开浏览器即可查看股票、外汇、期货与黄金等品种的实时行情快照。我们把价格变化、涨跌幅度与趋势结构放在同一屏，帮你节省切换时间，把注意力留给真正重要的走势判断。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#overview">查看行情概览</a>
+          <a class="btn btn-ghost" href="#charts">学习看盘方法</a>
+        </div>
+        <div class="stats">
+          <div class="stat"><b>28+</b><span>覆盖交易品种</span></div>
+          <div class="stat"><b>5 秒</b><span>行情快照刷新间隔</span></div>
+          <div class="stat"><b>3 端</b><span>电脑 / 平板 / 手机</span></div>
+        </div>
+      </div>
+
+      <div class="hero-card" aria-label="实时行情快照示例">
+        <div class="quote-head">
+          <strong>实时行情快照</strong>
+          <span>2026-12-03 12:00</span>
+        </div>
+        <ul class="quote-list">
+          <li class="quote-row">
+            <span class="name">沪深300指数<small>大盘宽基 · 指数</small></span>
+            <span class="price">3 892.16</span>
+            <span class="chg up">+0.74%</span>
+          </li>
+          <li class="quote-row">
+            <span class="name">伦敦金<small>贵金属 · 现货</small></span>
+            <span class="price">2 468.30</span>
+            <span class="chg up">+0.52%</span>
+          </li>
+          <li class="quote-row">
+            <span class="name">布伦特原油<small>能源 · 期货</small></span>
+            <span class="price">74.85</span>
+            <span class="chg down">−0.38%</span>
+          </li>
+          <li class="quote-row">
+            <span class="name">美元指数<small>外汇 · 一篮子货币</small></span>
+            <span class="price">103.42</span>
+            <span class="chg down">−0.12%</span>
+          </li>
+          <li class="quote-row">
+            <span class="name">恒生指数<small>港股 · 主要指数</small></span>
+            <span class="price">19 236.55</span>
+            <span class="chg up">+1.06%</span>
+          </li>
+        </ul>
+        <p class="hero-note">以上为页面演示数据，实际行情以各交易市场公布数据为准。行情数据仅供信息参考，不构成投资建议。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 搜索反馈 -->
+  <div class="wrap">
+    <div class="search-feedback" id="searchFeedback" role="status" aria-live="polite"></div>
+  </div>
+
+  <!-- 行情概览 -->
+  <section id="overview" class="alt" aria-labelledby="overviewTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">Overview</span>
+        <h2 id="overviewTitle">免费行情在线看的核心价值</h2>
+        <p>行情不是一串跳动的数字，而是一套可被阅读的语言。免费行情在线看把复杂数据压缩成清晰结构，让普通用户也能在几秒内抓住当日主线。</p>
+      </div>
+
+      <div class="grid g3">
+        <article class="card">
+          <span class="icon" aria-hidden="true">01</span>
+          <h3>一屏看清涨跌结构</h3>
+          <p>把主要指数、贵金属、能源与外汇放进同一视图，涨跌幅用颜色直观区分，快速判断资金更偏向进攻还是防守。在线看行情时，先看结构再看个股，能有效减少信息干扰。</p>
+          <span class="meta">适用：早盘开盘与收盘复盘</span>
+        </article>
+        <article class="card">
+          <span class="icon" aria-hidden="true">02</span>
+          <h3>价格与幅度同步呈现</h3>
+          <p>实时行情走势不只关注一个价格点，而是把最新价、涨跌幅与区间表现并列展示。免费行情查询的优势在于门槛低、可反复验证，方便建立属于自己的观察样本。</p>
+          <span class="meta">适用：跨品种对比</span>
+        </article>
+        <article class="card">
+          <span class="icon" aria-hidden="true">03</span>
+          <h3>轻量访问，随时打开</h3>
+          <p>无需下载安装客户端，手机浏览器打开即可查看行情。对于通勤、午间休息等碎片时间，在线看盘的便利性往往比功能堆叠更有价值，也更适合长期坚持。</p>
+          <span class="meta">适用：碎片时间快速浏览</span>
+        </article>
+        <article class="card">
+          <span class="icon" aria-hidden="true">04</span>
+          <h3>趋势指标辅助判断</h3>
+          <p>结合均线方向、量能变化与区间高低点，行情走势分析可以从“涨了还是跌了”升级为“处在什么位置”。指标是工具，关键还在于理解它想回答什么问题。</p>
+          <span class="meta">适用：中期趋势跟踪</span>
+        </article>
+        <article class="card">
+          <span class="icon" aria-hidden="true">05</span>
+          <h3>风险提示始终在前</h3>
+          <p>任何行情信息都只是事实记录。免费行情在线看把风险提示与数据放在同一页面，提醒使用者关注波动、仓位与自身承受能力，避免把短期波动误读为确定结论。</p>
+          <span class="meta">适用：新手入门</span>
+        </article>
+        <article class="card">
+          <span class="icon" aria-hidden="true">06</span>
+          <h3>记录比预测更重要</h3>
+          <p>每天记录几个关键品种的收盘位置与当日最大波动，坚持一个季度，你会对节奏形成直觉。在线看行情配合简单笔记，往往比追求复杂模型更实用。</p>
+          <span class="meta">适用：长期观盘习惯</span>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 看盘方法 -->
+  <section id="charts" aria-labelledby="chartsTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">Method</span>
+        <h2 id="chartsTitle">实时行情走势分析的四步看盘法</h2>
+        <p>看盘讲究顺序。下面这套四步流程，适合在免费行情在线看页面里配合使用，从方向到位置，再到确认与纪律。</p>
+      </div>
+
+      <div class="grid g2">
+        <div>
+          <ol class="steps">
+            <li>
+              <h3>先定方向：看指数与权重</h3>
+              <p>观察大盘指数与主要权重板块的相对强弱，判断当日属于普涨、分化还是防御主场。方向一旦明确，后续品种筛选的效率会显著提高。</p>
+            </li>
+            <li>
+              <h3>再看位置：区间高低点与均线</h3>
+              <p>把价格放到近期区间里看，明确它靠近上沿、下沿还是中轴。均线方向提供趋势背景，避免把反弹误认为反转，这也是在线看盘最常被忽略的一步。</p>
+            </li>
+            <li>
+              <h3>然后确认：量能与情绪</h3>
+              <p>行情走势的有效性需要成交活跃度配合。放量突破与缩量整理含义完全不同，把量能、涨跌家数与波动幅度放在一起读，判断会更稳妥。</p>
+            </li>
+            <li>
+              <h3>最后执行：写下纪律与边界</h3>
+              <p>在动手前写下观察期限与退出条件，让行情查询服务于既定计划，而不是被盘中数字牵着走。纪律是长期留在市场里的前提。</p>
+            </li>
+          </ol>
+        </div>
+
+        <div class="grid" style="gap:1.2rem">
+          <article class="card">
+            <h3>三个常见误区</h3>
+            <p><strong>误区一：盯住单一价格。</strong>只看最新价容易忽略区间位置，建议同时关注涨跌幅与近 5 日表现。<br>
+            <strong>误区二：把快照当趋势。</strong>短周期跳动噪音大，至少放到日线级别再谈方向判断。<br>
+            <strong>误区三：忽略市场时间差。</strong>不同市场交易时段不同，跨品种对比时注意时区与闭市时段的差异。</p>
+            <span class="meta">适合在行情概览页反复对照</span>
+          </article>
+          <article class="card">
+            <h3>如何提高看盘效率</h3>
+            <p>建议固定三个时间点查看行情：开盘后十五分钟观察情绪、午间观察资金延续性、收盘前半小时观察全天结果。其余时间减少无意义刷新，让注意力保持在判断上，而不是速度上。</p>
+            <div class="interact">
+              <button class="mini-btn" data-like="method1" aria-pressed="false">👍 有用 <span class="count">128</span></button>
+              <button class="mini-btn" data-save="method1" aria-pressed="false">☆ 收藏</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 热门品种 -->
+  <section id="markets" class="alt" aria-labelledby="marketsTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">Markets</span>
+        <h2 id="marketsTitle">热门品种与看盘要点</h2>
+        <p>点击下方标签筛选你关注的品类，了解不同品种在免费行情在线看时的观察重点与常见波动特征。</p>
+      </div>
+
+      <div class="filter-bar" role="tablist" aria-label="品种分类筛选">
+        <button class="chip active" data-filter="all" role="tab" aria-selected="true">全部</button>
+        <button class="chip" data-filter="stock" role="tab" aria-selected="false">股票指数</button>
+        <button class="chip" data-filter="metal" role="tab" aria-selected="false">贵金属</button>
+        <button class="chip" data-filter="energy" role="tab" aria-selected="false">能源</button>
+        <button class="chip" data-filter="fx" role="tab" aria-selected="false">外汇</button>
+      </div>
+
+      <div class="grid g3" id="marketGrid">
+        <article class="card" data-cat="stock">
+          <h3>沪深300指数</h3>
+          <p>作为宽基代表，它的方向常被视为整体情绪的温度计。查看行情走势时，重点看当日振幅与成交额是否同步放大，用于判断资金参与度。在线看盘时可与中证500 对比，观察风格切换。</p>
+          <span class="meta">观察频率：每日 3 次</span>
+        </article>
+        <article class="card" data-cat="stock">
+          <h3>恒生指数</h3>
+          <p>港股波动受外部流动性影响明显，跨时段看盘尤其重要。免费行情查询时留意其与美元指数、亚太市场的联动关系，避免只看单一时段的涨跌幅而误判整体格局。</p>
+          <span class="meta">观察频率：每日 2 次</span>
+        </article>
+        <article class="card" data-cat="metal">
+          <h3>伦敦金现货</h3>
+          <p>贵金属行情波动连续性强，夜间时段往往更活跃。实时行情走势分析时可结合美元指数反向关系，并关注关键整数关口的攻防表现，而非追逐盘中每一次小幅跳动。</p>
+          <span class="meta">观察频率：随美元指数</span>
+        </article>
+        <article class="card" data-cat="metal">
+          <h3>白银现货</h3>
+          <p>白银弹性通常高于黄金，波动幅度更大。在线看行情时，建议用相对强弱衡量品种间差异，留意工业需求预期对它的额外影响，避免用同一套参数套用全部贵金属。</p>
+          <span class="meta">观察频率：每日 2 次</span>
+        </article>
+        <article class="card" data-cat="energy">
+          <h3>布伦特原油</h3>
+          <p>能源价格与库存、地缘事件和季节性需求相关。查看行情时，可把曲线结构与近月合约变化放在一起读，注意单日大幅波动后常见的技术性修复，不宜追高追低。</p>
+          <span class="meta">观察频率：每日 2 次</span>
+        </article>
+        <article class="card" data-cat="energy">
+          <h3>天然气期货</h3>
+          <p>季节性是天然气最为突出的特征，冬季与夏季的需求差异会放大波动。免费行情在线看时关注库存变化与天气预报窗口，把长期均线方向作为背景参考即可。</p>
+          <span class="meta">观察频率：每周 3 次</span>
+        </article>
+        <article class="card" data-cat="fx">
+          <h3>美元指数</h3>
+          <p>美元指数是许多资产的定价背景。行情走势分析中，它的方向变化往往先于部分商品的表现。在线看盘时注意其与利率预期的联动，用中期视角理解短期波动。</p>
+          <span class="meta">观察频率：每日 1 次</span>
+        </article>
+        <article class="card" data-cat="fx">
+          <h3>美元兑日元</h3>
+          <p>该货币对与主要经济体利差关系紧密，区间波动特征明显。实时行情查询时留意关键水平的反复测试，结合自身观察记录判断真假突破，避免依赖单一信号。</p>
+          <span class="meta">观察频率：每日 1 次</span>
+        </article>
+        <article class="card" data-cat="stock">
+          <h3>科创50指数</h3>
+          <p>成长风格代表指数，波动较宽基更大。看盘时关注其与主板指数的强弱差，判断资金偏好是否发生阶段性转移，适合用较长的观察周期进行比对。</p>
+          <span class="meta">观察频率：每周 3 次</span>
+        </article>
+      </div>
+
+      <div class="no-result" id="noResult">没有匹配到该分类的品种，请尝试切换其他标签查看。</div>
+    </div>
+  </section>
+
+  <!-- 行情计算 -->
+  <section id="tool" aria-labelledby="toolTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">Tool</span>
+        <h2 id="toolTitle">在线看行情：涨跌幅与区间计算</h2>
+        <p>输入昨收价与现价，快速得到涨跌额、涨跌幅与相对位置，适合观看实时行情走势时做即时核对。</p>
+      </div>
+
+      <div class="grid g2">
+        <div class="tool">
+          <label for="prevPrice">昨收价</label>
+          <input type="number" id="prevPrice" step="0.01" value="100" inputmode="decimal">
+          <label for="nowPrice" style="margin-top:1rem">最新价</label>
+          <input type="number" id="nowPrice" step="0.01" value="103.6" inputmode="decimal">
+          <div class="row">
+            <button class="btn btn-primary" type="button" id="calcBtn">计算涨跌幅</button>
+            <button class="btn btn-ghost" type="button" id="clearBtn">重置</button>
+          </div>
+          <div class="result" id="calcResult" role="status" aria-live="polite"></div>
+        </div>
+
+        <div class="card">
+          <h3>怎么用这些数字</h3>
+          <p>涨跌幅反映的是相对变化，不是绝对价值。同样上涨 2%，低价品种和高价品种的资金含义可能不同。看行情时可以把涨跌额与涨跌幅同时记录，再结合成交活跃度判断这次变动是否有持续性。</p>
+          <p>区间位置则回答了“现在高不高”的问题。当价格靠近近期区间上沿时，追涨的性价比通常会下降；靠近下沿时，需要更多证据来确认支撑是否有效。</p>
+          <div class="interact">
+            <button class="mini-btn" data-like="tool1" aria-pressed="false">👍 有用 <span class="count">76</span></button>
+            <button class="mini-btn" data-save="tool1" aria-pressed="false">☆ 收藏</button>
+            <button class="mini-btn" data-copy="tool1">复制链接</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 行情观察清单 -->
+  <section class="alt" aria-labelledby="listTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">Checklist</span>
+        <h2 id="listTitle">每日行情观察清单</h2>
+        <p>把在线看盘变成固定动作，比随机刷新的效率高得多。以下清单可按自身节奏调整。</p>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <caption class="visually-hidden" style="position:absolute;left:-9999px">每日行情观察清单示例</caption>
+          <thead>
+            <tr>
+              <th>时间</th>
+              <th>观察对象</th>
+              <th>关注点</th>
+              <th>记录内容</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="num">09:45</td>
+              <td>主要指数</td>
+              <td>开盘情绪强弱</td>
+              <td>涨跌家数、成交额节奏</td>
+            </tr>
+            <tr>
+              <td class="num">11:30</td>
+              <td>贵金属与美元指数</td>
+              <td>跨市场联动方向</td>
+              <td>区间位置、关键关口</td>
+            </tr>
+            <tr>
+              <td class="num">14:30</td>
+              <td>能源与商品</td>
+              <td>波动是否延续</td>
+              <td>当日振幅、量能变化</td>
+            </tr>
+            <tr>
+              <td class="num">15:15</td>
+              <td>全市场复盘</td>
+              <td>主线是否清晰</td>
+              <td>一句话结论与次日计划</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="grid g2" style="margin-top:1.4rem">
+        <article class="card">
+          <h3>记录方式建议</h3>
+          <p>使用表格或笔记软件保存，每次只写一两条结论。免费行情在线看最大的价值在于可以高频、低门槛地获取信息，但真正沉淀下来的，是你写下的判断与回看时的反思。观察一个月后，你可以明显看到自己在哪些品种上更有把握，哪些方向需要补足。</p>
+        </article>
+        <article class="card">
+          <h3>关于数据的谨慎态度</h3>
+          <p>不同来源的行情快照在刷新频率与统计口径上可能存在差异。跨品类对比时，尽可能使用同一时间点的数据；涉及海外市场时，注意夏令时与交易时段变化。保持对数据本身的谨慎，是使用实时行情查询工具的基本素养。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" aria-labelledby="faqTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">FAQ</span>
+        <h2 id="faqTitle">免费行情在线看常见问题</h2>
+        <p>整理了几个高频疑问，点击问题即可展开查看解答。</p>
+      </div>
+
+      <div class="faq-list" id="faqList">
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">
+            免费行情在线看的数据多久刷新一次？
+            <span class="plus" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-a"><p>页面以约 5 秒为节奏展示行情快照，不同市场因交易时段与数据源差异，刷新表现会略有不同。建议把它作为观察辅助，而非交易信号的唯一依据。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">
+            手机端看盘会不会很卡？
+            <span class="plus" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-a"><p>页面采用轻量结构与响应式布局，手机访问时自动调整卡片与表格排布。若网络状况不佳，可先查看概览区与清单区，减少复杂内容的加载压力。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">
+            行情数据可以直接用于交易决策吗？
+            <span class="plus" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-a"><p>不建议。实时行情走势反映的是已发生的价格变化，市场存在延迟、滑点与突发事件。请结合自身风险承受能力与独立判断，切勿把页面信息当作投资建议。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">
+            为什么不同平台的涨跌幅略有差异？
+            <span class="plus" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-a"><p>常见原因包括昨收价口径、四舍五入规则以及数据抓取时间点不同。对比多个来源时建议统一时间戳，避免用不同时点的数据得出相反结论。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">
+            新手应该先看哪一类品种？
+            <span class="plus" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-a"><p>建议从宽基指数与美元指数这类代表性较强的品种入手，先熟悉涨跌结构与区间概念，再逐步扩展到贵金属与能源。在线看盘初期以观察为主，重点是理解节奏。</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h3>免费行情在线看</h3>
+        <p>一个专注行情观察的轻量在线看盘页面，覆盖股票指数、贵金属、能源与外汇等品类，帮助用户以更从容的节奏理解实时行情走势。</p>
+      </div>
+      <div>
+        <h3>页面导航</h3>
+        <ul>
+          <li><a href="#overview">行情概览</a></li>
+          <li><a href="#charts">看盘方法</a></li>
+          <li><a href="#markets">热门品种</a></li>
+          <li><a href="#tool">行情计算</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>内容栏目</h3>
+        <ul>
+          <li><a href="#faq">常见问题</a></li>
+          <li><a href="#overview">实时行情查询</a></li>
+          <li><a href="#charts">走势分析要点</a></li>
+          <li><a href="#markets">品种观察清单</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>风险提示</h3>
+        <p>本页面展示的行情信息仅供学习与参考，不构成任何投资建议。市场有风险，决策需谨慎。</p>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 免费行情在线看 · 行情仅供信息参考</span>
+      <span>更新时间：2026-12-03</span>
+    </div>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" aria-label="回到顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "免费行情在线看",
+  "url": "https://www.mianfeihangqing.example/",
+  "description": "免费行情在线看，实时追踪股票、外汇、期货、黄金等品种走势，提供行情快照、趋势解读与看盘技巧。",
+  "inLanguage": "zh-CN",
+  "publisher": {
+    "@type": "Organization",
+    "name": "免费行情在线看"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "免费行情在线看的数据多久刷新一次？",
+      "acceptedAnswer": {"@type": "Answer", "text": "页面以约 5 秒为节奏展示行情快照，不同市场因交易时段与数据源差异，刷新表现会略有不同。"}
+    },
+    {
+      "@type": "Question",
+      "name": "行情数据可以直接用于交易决策吗？",
+      "acceptedAnswer": {"@type": "Answer", "text": "不建议。实时行情走势反映的是已发生的价格变化，市场存在延迟与突发事件，请结合自身风险承受能力独立判断。"}
+    },
+    {
+      "@type": "Question",
+      "name": "新手应该先看哪一类品种？",
+      "acceptedAnswer": {"@type": "Answer", "text": "建议从宽基指数与美元指数这类代表性较强的品种入手，先熟悉涨跌结构与区间概念，再逐步扩展。"}
+    }
+  ]
+}
+</script>
+
+<script>
+(function(){
+  "use strict";
+
+  /* Toast */
+  var toastEl = document.getElementById('toast');
+  var toastTimer = null;
+  function toast(msg){
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove('show'); }, 2200);
+  }
+
+  /* 移动端导航折叠 */
+  var navToggle = document.getElementById('navToggle');
+  var mainNav = document.getElementById('mainNav');
+  navToggle.addEventListener('click', function(){
+    var open = mainNav.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  mainNav.addEventListener('click', function(e){
+    if(e.target.tagName === 'A'){
+      mainNav.classList.remove('open');
+      navToggle.setAttribute('aria-expanded','false');
+    }
+  });
+
+  /* 站内搜索：真实过滤 */
+  var searchInput = document.getElementById('siteSearch');
+  var searchBtn = document.getElementById('searchBtn');
+  var feedback = document.getElementById('searchFeedback');
+  var cards = Array.prototype.slice.call(document.querySelectorAll('#marketGrid .card'));
+  var noResult = document.getElementById('noResult');
+  var activeFilter = 'all';
+
+  function applyFilters(){
+    var kw = (searchInput.value || '').trim().toLowerCase();
+    var visible = 0;
+    cards.forEach(function(card){
+      var catOk = (activeFilter === 'all') || (card.dataset.cat === activeFilter);
+      var textOk = !kw || card.textContent.toLowerCase().indexOf(kw) > -1;
+      var show = catOk && textOk;
+      card.style.display = show ? '' : 'none';
+      if(show) visible++;
+    });
+    if(kw){
+      feedback.className = 'search-feedback show ' + (visible ? 'ok' : 'empty');
+      feedback.textContent = visible ? ('已找到 ' + visible + ' 个与“' + searchInput.value.trim() + '”相关的品种内容。') : ('暂无与“' + searchInput.value.trim() + '”匹配的内容，试试“黄金”“原油”或“指数”。');
+    } else {
+      feedback.className = 'search-feedback';
+      feedback.textContent = '';
+    }
+    noResult.classList.toggle('show', visible === 0);
+  }
+
+  searchBtn.addEventListener('click', function(){
+    applyFilters();
+    if(activeFilter !== 'all' && (searchInput.value || '').trim()){
+      activeFilter = 'all';
+      document.querySelectorAll('.chip').forEach(function(c){
+        c.classList.toggle('active', c.dataset.filter === 'all');
+        c.setAttribute('aria-selected', c.dataset.filter === 'all' ? 'true' : 'false');
+      });
+      applyFilters();
+    }
+    if(!(searchInput.value || '').trim()){ toast('请输入要搜索的品种或技巧'); }
+  });
+  searchInput.addEventListener('keydown', function(e){
+    if(e.key === 'Enter'){ e.preventDefault(); searchBtn.click(); }
+  });
+
+  /* 标签筛选 */
+  document.querySelectorAll('.chip').forEach(function(chip){
+    chip.addEventListener('click', function(){
+      document.querySelectorAll('.chip').forEach(function(c){
+        c.classList.remove('active');
+        c.setAttribute('aria-selected','false');
+      });
+      chip.classList.add('active');
+      chip.setAttribute('aria-selected','true');
+      activeFilter = chip.dataset.filter;
+      applyFilters();
+    });
+  });
+
+  /* 点赞 / 收藏 / 复制 */
+  document.querySelectorAll('[data-like]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var countEl = btn.querySelector('.count');
+      var liked = btn.classList.toggle('liked');
+      var base = parseInt(countEl.textContent, 10);
+      countEl.textContent = liked ? base + 1 : base - 1;
+      btn.setAttribute('aria-pressed', liked ? 'true' : 'false');
+      toast(liked ? '已标记为有用' : '已取消标记');
+    });
+  });
+
+  document.querySelectorAll('[data-save]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var saved = btn.classList.toggle('saved');
+      btn.textContent = saved ? '★ 已收藏' : '☆ 收藏';
+      btn.setAttribute('aria-pressed', saved ? 'true' : 'false');
+      toast(saved ? '已加入收藏' : '已取消收藏');
+    });
+  });
+
+  document.querySelectorAll('[data-copy]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var url = window.location.href.split('#')[0] + '#tool';
+      var done = function(){
+        var old = btn.textContent;
+        btn.textContent = '已复制 ✓';
+        btn.classList.add('copied');
+        toast('链接已复制到剪贴板');
+        setTimeout(function(){ btn.textContent = old; btn.classList.remove('copied'); }, 1800);
+      };
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(url).then(done).catch(function(){ fallbackCopy(url, done); });
+      } else {
+        fallbackCopy(url, done);
+      }
+    });
+  });
+
+  function fallbackCopy(text, cb){
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.left = '-9999px';
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); cb(); } catch(err){ toast('复制失败，请手动复制地址栏链接'); }
+    document.body.removeChild(ta);
+  }
+
+  /* 行情计算器 */
+  var prevInput = document.getElementById('prevPrice');
+  var nowInput = document.getElementById('nowPrice');
+  var calcResult = document.getElementById('calcResult');
+  var calcBtn = document.getElementById('calcBtn');
+  var clearBtn = document.getElementById('clearBtn');
+
+  function calc(){
+    var p = parseFloat(prevInput.value);
+    var n = parseFloat(nowInput.value);
+    if(!isFinite(p) || !isFinite(n) || p <= 0){
+      calcResult.classList.add('show');
+      calcResult.textContent = '请输入大于 0 的有效数值后再计算。';
+      return;
+    }
+    var diff = n - p;
+    var pct = diff / p * 100;
+    var dir = diff > 0 ? '上涨' : (diff < 0 ? '下跌' : '持平');
+    calcResult.classList.add('show');
+    calcResult.innerHTML = '涨跌额：<strong>' + diff.toFixed(2) + '</strong>　涨跌幅：<strong>' + pct.toFixed(2) + '%</strong>　结论：<strong>' + dir + '</strong>';
+  }
+  calcBtn.addEventListener('click', calc);
+  clearBtn.addEventListener('click', function(){
+    prevInput.value = '';
+    nowInput.value = '';
+    calcResult.classList.remove('show');
+    calcResult.textContent = '';
+    prevInput.focus();
+  });
+
+  /* FAQ 展开折叠 */
+  document.querySelectorAll('#faqList .faq-q').forEach(function(q){
+    q.addEventListener('click', function(){
+      var item = q.parentElement;
+      var open = item.classList.toggle('open');
+      q.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  });
+
+  /* 回到顶部 */
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    toTop.classList.toggle('show', window.scrollY > 500);
+  }, {passive:true});
+  toTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+
+  /* 导航高亮跟随滚动 */
+  var sections = ['overview','charts','markets','tool','faq'];
+  var navLinks = Array.prototype.slice.call(document.querySelectorAll('nav.main a[href^="#"]'));
+  if('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){
+          navLinks.forEach(function(a){
+            a.classList.toggle('active', a.getAttribute('href') === '#' + en.target.id);
+          });
+        }
+      });
+    }, {rootMargin:'-45% 0px -50% 0px'});
+    sections.forEach(function(id){
+      var el = document.getElementById(id);
+      if(el) io.observe(el);
+    });
+  }
+
+  /* 初始过滤状态 */
+  applyFilters();
+})();
+</script>
+</body>
+</html>
